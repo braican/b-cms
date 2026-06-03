@@ -24,7 +24,7 @@ A code-first, coupled CMS built as a publishable TypeScript package. Single repo
 
 ## Current phase
 
-**Phase 0 — Scaffolding & conventions.** See `cms-build-spec.md` §7 for the full acceptance criteria. When this phase completes, update the heading above to the next phase before stopping.
+**Phase 1 — Schema definition layer.** See `cms-build-spec.md` §7 for the full acceptance criteria.
 
 ---
 
@@ -57,6 +57,41 @@ Do not add dependencies outside this list without asking.
 **Deferred (revisit only with a concrete need):**
 
 - Validation library, ORM/migrations, Postgres adapter, cloud storage, asset CDN, revisions, collaborative editing, i18n, external API, multi-user roles.
+
+---
+
+## Core package name
+
+`@b-cms/core` — scoped to the project slug, publishable.
+
+---
+
+## Available scripts
+
+From the repo root:
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Builds `@b-cms/core` then starts `examples/starter` |
+| `npm run build` | Compiles `@b-cms/core` to `packages/core/dist/` |
+| `npm test` | Runs Vitest across all packages |
+| `npm run lint` | Biome check (no writes) |
+| `npm run format` | Biome check with auto-fix |
+| `npm run typecheck` | `tsc --noEmit` for both packages |
+
+From `examples/starter`:
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the server (requires core already built) |
+
+---
+
+## Dev runner decision
+
+**Node 26's `--experimental-strip-types`** is used to run the starter without an extra TypeScript runner. Core must be compiled to `dist/` before the starter starts (the root `dev` script handles this). Hot-reload for the server is deferred — address when it becomes a friction point in Phase 3+.
+
+The starter imports from `@b-cms/core`'s compiled `dist/`; the workspace symlink makes this work locally without publishing.
 
 ---
 
